@@ -1,0 +1,6 @@
+# El video de la obra es de otro equipo: no se sube
+*.mp4
+*.mov
+*.webm
+*.zip
+__pycache__/

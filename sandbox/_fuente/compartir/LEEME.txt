@@ -1,0 +1,18 @@
+﻿ÚVULA - MONTAJE EDITABLE
+
+WINDOWS 10 u 11
+1. Descomprime el ZIP completo (clic derecho > Extraer todo). No lo abras desde dentro del ZIP.
+2. Doble clic en ABRIR_EN_WINDOWS.bat. Si Windows avisa, elige "Más información" > "Ejecutar de todas formas".
+3. Se abre en el navegador. Usa Chrome o Edge. Deja abierta la ventana negra mientras lo usas.
+
+MAC (no probado)
+Necesita Python 3. Clic derecho en abrir_en_mac.command > Abrir.
+
+PARA VER UNA VERSIÓN GUARDADA POR OTRA PERSONA
+En la barra de abajo (en pantallas chicas, dentro de "Más"): Importar, y elige el archivo uvula_montaje_....json.
+
+Si va lento: panel > Realce visual > Calidad > Liviana.
+No necesita internet. La luz y las transparencias son visuales, no medidas.
+El video es una maqueta de referencia, no la obra final. No difundir.
+
+Personas: Microsoft Rocketbox, licencia MIT (ver LICENCIA_PERSONAS.txt).
