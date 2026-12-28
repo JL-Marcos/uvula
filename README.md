@@ -10,7 +10,7 @@ Necesita Python 3. Descarga el repositorio, descomprímelo y haz doble clic en `
 - **Teléfono:** palanca para caminar, un dedo para mirar.
 
 ## Video
-El video de la obra **no está incluido**: lo realiza otro equipo. Sin él se proyecta una imagen de muestra. Para usarlo en tu equipo, copia el archivo como `sandbox/media/maqueta_4_1024x576.mp4`.
+El video que se proyecta en el montaje es una **maqueta de montaje** de la obra de **Emilia Duclos**, incluido en este repositorio con su autorización (`sandbox/media/maqueta_4_web.mp4`). Es material de la artista: no es parte de la licencia MIT del código y no se puede reutilizar sin su permiso. Si necesitas una versión de mayor resolución, copia el archivo como `sandbox/media/maqueta_4_1024x576.mp4`.
 
 ## Editar el código
 `sandbox/montaje.html` se genera con `python sandbox/_fuente/construir_montaje.py`, a partir de `sandbox/index.html` y los módulos de `sandbox/_fuente/`.
@@ -19,4 +19,4 @@ El video de la obra **no está incluido**: lo realiza otro equipo. Sin él se pr
 Luz, transparencia y telas son visuales, no medidas. La planta viene del plano; las alturas y ventanas del taller son supuestas.
 
 ## Créditos
-Personas: Microsoft Rocketbox, licencia MIT (`LICENCIA_PERSONAS.txt`). A-Frame: licencia MIT.
+Personas: Microsoft Rocketbox, licencia MIT (`LICENCIA_PERSONAS.txt`). A-Frame: licencia MIT. Video: Emilia Duclos (maqueta de montaje, con su autorización).

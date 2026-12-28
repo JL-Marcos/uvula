@@ -1,6 +1,6 @@
-# El video de la obra es de otro equipo: no se sube
-*.mp4
+# El video de 140 MB no cabe en GitHub; solo se publica la versión web (maqueta_4_web.mp4)
 *.mov
 *.webm
 *.zip
 __pycache__/
+sandbox/media/maqueta_4_1024x576.mp4
