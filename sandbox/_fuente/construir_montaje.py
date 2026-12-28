@@ -1,5 +1,6 @@
 # Genera ../montaje.html a partir de ../index.html (sandbox v2, no se modifica) + modulo_montaje.js
 # Uso: python construir_montaje.py
+import json
 from pathlib import Path
 A = Path(__file__).resolve().parent
 s = (A.parent / 'index.html').read_text(encoding='utf-8').replace('\r\n', '\n')
@@ -68,7 +69,8 @@ s = s[:i] + '''  par: [], tiras: [],
   ],
   bor: { N: false, E: true, S: true, O: true, alto: 'piso', color: '#c02a6a', color2: '#4a28d0', int: 0.9, alc: 1.1 }
 ''' + s[j:]
-r("const GUARDA = 'uvula-sandbox-v2'; let hayGuardado = false;", "const GUARDA = 'uvula-montaje-v1'; let hayGuardado = false;\nif (!localStorage.getItem(GUARDA)) try { const v = JSON.parse(localStorage.getItem('uvula-sandbox-v2') || 'null'); if (v) { ['X', 'Z', 'hAnd', 'hSobre', 'andProf', 'andAncho', 'barandas', 'andOn'].forEach(k => { if (v.proy && v.proy[k] != null) P.proy[k] = v.proy[k]; }); if (v.bio) Object.assign(P.bio, v.bio); if (v.bas) Object.assign(P.bas, v.bas); } } catch (e) {}   /* primera vez: hereda andamio y biombo del simulador anterior */")
+r("const P0 = JSON.parse(JSON.stringify(P));", "const P_ANT = JSON.parse(JSON.stringify(P));\nconst BASE = " + json.dumps(json.loads((A / 'version_base.json').read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) + ";   /* versión de José: ver _fuente/version_base.json */\nfor (const k in BASE) if (k in P) P[k] = (BASE[k] && typeof BASE[k] === 'object' && !Array.isArray(BASE[k])) ? Object.assign(P[k] || {}, BASE[k]) : BASE[k];\nconst P0 = JSON.parse(JSON.stringify(P));")
+r("const GUARDA = 'uvula-sandbox-v2'; let hayGuardado = false;", "const GUARDA = 'uvula-montaje-v2'; let hayGuardado = false;\ntry { const v = localStorage.getItem('uvula-montaje-v1'); if (v && !localStorage.getItem(GUARDA)) { const e = JSON.parse(localStorage.getItem('uvula-montaje-escenas') || '{}'); if (!e['Lo que tenía antes']) { e['Lo que tenía antes'] = JSON.parse(v); localStorage.setItem('uvula-montaje-escenas', JSON.stringify(e)); } } } catch (e) {}   /* no se pierde lo que cada navegador tenía a medias */")
 
 # telas nuevas
 r("  tulb:      { n: 'Tul blanco (translúcido)',        col: [236,236,240],tipo: 'gasa',    rough: 1.0, occ: false, alpha: 0.5 }\n", "  tulb:      { n: 'Tul blanco (translúcido)',        col: [236,236,240],tipo: 'gasa',    rough: 1.0, occ: false, alpha: 0.5 },\n  lycrat:    { n: 'Lycra fina translúcida (húmeda)', col: [214,150,160],tipo: 'fina',    rough: 0.28, occ: true },\n  gasaq:     { n: 'Gasa porosa (tipo quirúrgica)',   col: [232,220,214],tipo: 'gasa',    rough: 1.0, occ: false, alpha: 0.6 },\n  guata:     { n: 'Guata / algodón hilachento',      col: [228,218,206],tipo: 'pelo',    rough: 1.0, occ: true },\n  malla:     { n: 'Malla elástica con poros',        col: [170,90,110], tipo: 'fina',    rough: 0.7, occ: true, poros: true }\n")
@@ -152,7 +154,7 @@ r("q.get('vista') || 'interior'", "q.get('vista') || 'frente'")
 r("cam.setAttribute('camera', 'fov', nombre === 'planta' ? 45 : 75); }", "fovBase = nombre === 'planta' ? 45 : 75; }")
 r("cam.setAttribute('camera', 'fov', 2 * Math.atan(0.5 / (P.proy.tr * LENTE.asp)) / D2R); }", "fovBase = 2 * Math.atan(0.5 / (P.proy.tr * LENTE.asp)) / D2R; }")
 r("construirPanel(); iniciaColocar();", "construirPanel(); iniciaColocar(); iniciaMover(); iniciaBarra(); if (innerWidth < 1000) document.getElementById('panel').classList.add('cerrado');")
-r("if (!hayGuardado && !this.q.get('prumbo')", "preparaMovil(); construirContexto(); iniciaCaminar(); completaP(); creaHaz(); cargaPublico(); REB = new T.SpotLight(0x000000, 0, 13, Math.PI * 0.47, 0.9, 1.0); REB.position.set(4.5, 2.0, 0.2); REB.target.position.set(4.5, 1.2, 6); G.add(REB, REB.target); Object.assign(EST, P.trabajo ? {} : P.niv[P.ses.modo]);\n      if (!hayGuardado && !this.q.get('prumbo')")
+r("if (!hayGuardado && !this.q.get('prumbo')", "preparaMovil(); construirContexto(); iniciaCaminar(); completaP(); creaHaz(); cargaPublico(); REB = new T.SpotLight(0x000000, 0, 13, Math.PI * 0.47, 0.9, 1.0); REB.position.set(4.5, 2.0, 0.2); REB.target.position.set(4.5, 1.2, 6); G.add(REB, REB.target); Object.assign(EST, P.trabajo ? {} : P.niv[P.ses.modo]);\n      if (!BASE && !this.q.get('prumbo')")
 r("recalcular(); aplicaVista(this.pendienteVista); window.SBX.listo = true; return;", "P.sel = null; recalcular(); aplicaVista(this.pendienteVista); cargaMaqueta(this.q.get('t') ? +this.q.get('t') : 150); barra(); window.SBX.listo = true; return;")
 r("if (contVideo && P.proy.cont === 'archivo' && !contVideo.paused) dibujaContain", "if (contVideo && P.proy.cont === 'archivo' && (cuadro++ % 2 === 0) && contVideo.readyState >= 2) dibujaContain")
 r("window.SBX = { P,", "window.SBX = { mueveConChoque, CAL, get PUB() { return PUB; }, get HAZ() { return HAZ; }, get PIELES() { return PIELES; }, EST, CUERPOS, MEMB, AUD, REC, sesion, recorrer, selecciona, foto, pone, exporta, get contVideo() { return contVideo; }, P,")

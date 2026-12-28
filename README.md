@@ -13,6 +13,8 @@ Necesita Python 3. Descarga el repositorio, descomprímelo y haz doble clic en `
 El video que se proyecta en el montaje es una **maqueta de montaje** de la obra de **Emilia Duclos**, incluido en este repositorio con su autorización (`sandbox/media/maqueta_4_web.mp4`). Es material de la artista: no es parte de la licencia MIT del código y no se puede reutilizar sin su permiso. Si necesitas una versión de mayor resolución, copia el archivo como `sandbox/media/maqueta_4_1024x576.mp4`.
 
 ## Editar el código
+La versión con que abre está en `sandbox/_fuente/version_base.json`: es una exportación del montaje.
+
 `sandbox/montaje.html` se genera con `python sandbox/_fuente/construir_montaje.py`, a partir de `sandbox/index.html` y los módulos de `sandbox/_fuente/`.
 
 ## Límites
