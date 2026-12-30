@@ -91,7 +91,7 @@ const TECLAS = new Set(), AND = { vx: 0, vz: 0, jx: 0, jz: 0 }, RCUERPO = 0.28;
 function solidos() {
   const S = GAL.fijos.concat(...GAL.doors.map(d => d.segs())), C = []; if (P.bio.on) { const a = P.bio.ang * D2R; S.push([P.bio.X, P.bio.Z, P.bio.X + Math.cos(a) * P.bio.largo, P.bio.Z + Math.sin(a) * P.bio.largo]); } if (P.pas.on) S.push([P.pas.X, P.pas.Z1, P.pas.X, P.pas.Z2]);
   if (P.proy.andOn) { const th = -P.proy.rumbo * D2R, c = Math.cos(th), s = Math.sin(th), hx = P.proy.andAncho / 2, hz = P.proy.andProf / 2, z0 = hz - 0.2, q = [[-hx, z0 - hz], [hx, z0 - hz], [hx, z0 + hz], [-hx, z0 + hz]].map(([x, z]) => [P.proy.X + x * c + z * s, P.proy.Z - x * s + z * c]); q.forEach((a, i) => { const b = q[(i + 1) % 4]; S.push([a[0], a[1], b[0], b[1]]); }); }
-  P.cue.forEach(c => { if (c.forma !== 'colgante' && c.y < 1.2) C.push([c.X, c.Z, SEMI[c.forma][0] * c.tam * 0.9]); }); if (P.gente) P.coj.forEach((c, i) => { if (i % 7 !== 6) C.push([c.X, c.Z, 0.16]); }); return { S, C };
+  P.cue.forEach(c => { if (c.forma !== 'colgante' && c.y < 1.2) C.push([c.X, c.Z, SEMI[c.forma][0] * c.tam * 0.9]); }); if (P.aud.on) P.aud.it.forEach(c => { const R = conVelo(c) ? 0.68 : { cajaI: 0.42, cajaD: 0.42, sub: 0.3, mix: 0.38 }[c.k]; if (R) C.push([c.X, c.Z, R]); }); if (P.gente) P.coj.forEach((c, i) => { if (i % 7 !== 6) C.push([c.X, c.Z, 0.16]); }); return { S, C };
 }
 const cruza = (ax, az, bx, bz, s) => { const o = (px, pz, qx, qz, rx, rz) => (qx - px) * (rz - pz) - (qz - pz) * (rx - px); return o(ax, az, bx, bz, s[0], s[1]) * o(ax, az, bx, bz, s[2], s[3]) < 0 && o(s[0], s[1], s[2], s[3], ax, az) * o(s[0], s[1], s[2], s[3], bx, bz) < 0; };
 function mueveConChoque(o, dx, dz) {

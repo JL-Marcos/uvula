@@ -17,6 +17,9 @@ La versión con que abre está en `sandbox/_fuente/version_base.json`: es una ex
 
 `sandbox/montaje.html` se genera con `python sandbox/_fuente/construir_montaje.py`, a partir de `sandbox/index.html` y los módulos de `sandbox/_fuente/`.
 
+## Audio
+Botón **Audio**: 2 FBT X-PRO 112A, 1 X-SUB 115SA, cableado con largos, cobertura y eco estimado de la sala (fórmula de Eyring con absorciones de tabla; no es una medición). En el panel se puede poner un velo de tela a las cajas y al sub.
+
 ## Límites
 Luz, transparencia y telas son visuales, no medidas. La planta viene del plano; las alturas y ventanas del taller son supuestas.
 
